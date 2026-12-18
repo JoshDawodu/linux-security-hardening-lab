@@ -53,4 +53,4 @@ This was a guided lab, not a comprehensive vulnerability assessment or penetrati
 
 ## Documentation
 
-[Full security assessment report (PDF)](documentation/linux-security-assessment-report.pdf)
+[Full security assessment report (PDF)](Documentation/linux-security-assessment-report.pdf)
