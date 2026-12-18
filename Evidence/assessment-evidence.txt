@@ -1,0 +1,57 @@
+LINUX SECURITY ASSESSMENT AND HARDENING — SUPPORTING EVIDENCE
+December 2026 | Guided practical lab
+
+Provenance: Sections 1–3 reproduce selected terminal output pasted into
+my project notes on 15 December. Section 4 is a retrospective summary
+of earlier recorded results, not a verbatim terminal log. Prompts and
+unnecessary identifiers have been omitted. No private keys are included.
+
+1. SERVICE VERSION DETECTION — 15 December
+$ nmap -sV -n -p 22 192.168.100.20
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-15 11:36 -0500
+Nmap scan report for 192.168.100.20
+Host is up (0.00051s latency).
+
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Nmap done: 1 IP address (1 host up) scanned in 0.60 seconds
+
+2. SSH AUTHENTICATION VERIFICATION — 15 December
+$ nmap -n -p 22 --script ssh-auth-methods --script-args ssh.user=labadmin 192.168.100.20
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-15 11:45 -0500
+Nmap scan report for 192.168.100.20
+Host is up (0.00048s latency).
+
+PORT   STATE SERVICE
+22/tcp open  ssh
+| ssh-auth-methods:
+|   Supported authentication methods:
+|_    publickey
+
+Nmap done: 1 IP address (1 host up) scanned in 0.35 seconds
+
+3. SSH CLIENT DIAGNOSTICS — 15 December (selected lines)
+debug1: Authentications that can continue: publickey
+debug1: Next authentication method: publickey
+The server accepted the offered key; the first attempt subsequently
+closed. I successfully established a connection on a subsequent attempt.
+
+4. HISTORICAL ASSESSMENT RESULTS — 13 December (summarised)
+Host discovery: 256 addresses scanned; 2 hosts discovered (.10 and .20).
+Full TCP scan: sudo nmap -sS -n -p- 192.168.100.20
+Before: 22/tcp open; 65,534 closed (reset).
+After: 22/tcp open; 65,534 filtered (no-response).
+SSH effective configuration: password authentication yes -> no;
+root login without-password -> no; MaxAuthTries 6 -> 3.
+SSH algorithm enumeration: two HMAC-SHA1 variants removed.
+UFW status: inactive -> active; default deny incoming, allow outgoing;
+22/tcp allowed inbound from 192.168.100.10.
+Simulated unauthorised source 192.168.100.30: 22/tcp filtered.
+Package upgrades outstanding: 45 -> 0 (refreshed repository metadata).
+System health: no failed systemd units reported after reboot.
+I reconfirmed zero failed units on 15 December.
+
+Scope: isolated two-VM lab; TCP and configuration assessment only.
+No comprehensive CVE scan or exploitation was performed. Evidence includes selected terminal output excerpts and summaries of assessment results.
